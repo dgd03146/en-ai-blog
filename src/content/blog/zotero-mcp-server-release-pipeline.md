@@ -33,7 +33,7 @@ promo:
 
 On 10 December, `zotero-mcp-server` 0.18.1 spent two hours and forty-six minutes on PyPI carrying a downloader. The project's own release workflow built it. The provenance attestation was accurate. The tag it came from was pushed to the maintainer's GitHub account, and the maintainer says that account was stolen.
 
-That combination is the part worth sitting with. Every registry-side check passed, because the attacker did not need to forge any of them. They needed a session, a tag and a workflow that had no second person in it.
+Every registry-side check passed, because the attacker did not need to forge any of them. They needed a session, a tag and a workflow that had no second person in it.
 
 For anyone with an MCP client, the interesting failure is narrower than "dependency risk". The client starts servers for you. If the config says `uvx zotero-mcp-server serve`, it resolves the newest version at start time, launches it, and the tool call that follows looks ordinary.
 
@@ -65,7 +65,7 @@ What it does not say is who sat at the keyboard. A tag pushed with a stolen sess
 
 The missing control is boring and well known. A GitHub environment with a required reviewer on the publish job would have interrupted it, because the workflow would wait for a person, and the push came from an account rather than a person. The maintainer's follow-up lists something similar: a second approval for releases, no binaries in the repository, container images only for tagged releases.
 
-For consumers, one more detail matters. The same two commits fed the GitHub release, the MCP Registry entry and the `ghcr.io/54yyyu/zotero-mcp` images, whose `latest`, `main`, `0.18` and `0.18.1` tags were rebuilt from them. The registry entry was hard-deleted and the namespace blocked within hours. Container users had no signal at all from PyPI's quarantine.
+The same two commits fed the GitHub release, the MCP Registry entry and the `ghcr.io/54yyyu/zotero-mcp` images, whose `latest`, `main`, `0.18` and `0.18.1` tags were rebuilt from them. The registry entry was hard-deleted and the namespace blocked within hours. Container users had no signal at all from PyPI's quarantine.
 
 ## Your client starts the server for you
 
