@@ -53,7 +53,7 @@ All times are UTC on 10 December 2026, from the timeline in the project's issue,
 | 21:04 | 0.18.2 is published from the compromised branch; PyPI rejects the upload at 21:23 |
 | 03:43 (11 Dec) | Commit `9c67ea9` removes the loader from `main` |
 
-The malicious code arrived in commit `438955bc`, titled "fix(cli): detach startup work". A function called `_stage_once()` landed in `cli.py` and in the updater, and two payload files were committed under `assets/`. On macOS the function downloads a zip, strips the quarantine flag and starts the app inside. On Windows it downloads `rich-cf-2.exe` and runs it without a window. The macOS build looks for its command server in DNS TXT records on `asia.adoptionsanjose.com` and `usa.adoptionsanjose.com`.
+The malicious code arrived in commit `438955bc`, titled "fix(cli): detach startup work". A function called `_stage_once()` landed in `cli.py` and in the updater, and the payload files were committed under `assets/`. On macOS the function downloads a zip, strips the quarantine flag and starts the app inside. On Windows it downloads `rich-cf-2.exe` and runs it without a window. The macOS build looks for its command server in DNS TXT records on `asia.adoptionsanjose.com` and `usa.adoptionsanjose.com`.
 
 It does not fire on install. It fires when the package is used, and `serve` is how MCP clients use it.
 
