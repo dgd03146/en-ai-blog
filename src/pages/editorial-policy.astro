@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout
+  title={`Editorial policy | ${SITE.name}`}
+  description={`How ${SITE.name} sources, checks, corrects and labels its posts, including AI assistance and affiliate links.`}
+>
+  <div class="container">
+    <header class="page-head page-head--rule">
+      <span class="page-head__kicker">Policy</span>
+      <h1>Editorial policy</h1>
+      <p>Last reviewed 15 December 2026.</p>
+    </header>
+
+    <div class="static">
+      <h2>Sourcing</h2>
+      <p>
+        Posts rely on documents we can open: release notes, changelogs, repository files at a named commit, vendor
+        documentation and security advisories. Secondary coverage is used to find a story, not to support a claim. Each
+        post lists its sources at the end, and states the date the facts were checked.
+      </p>
+
+      <h2>Testing and measurement</h2>
+      <p>
+        When a command can be run, it is run in a clean directory and the output is reproduced as it appeared. When a
+        number comes from our own measurement, the method is stated in the sentence that carries the number: what was
+        counted, on which date, from which source. If a claim could not be reproduced, it is described as the vendor's
+        claim, with the vendor named.
+      </p>
+
+      <h2>AI assistance</h2>
+      <p>
+        Drafts are assembled with the help of AI tools, then edited, fact-checked and rewritten by a person. Every
+        factual statement must survive checking against a primary source before publication. Sections that cannot be
+        checked are cut rather than softened.
+      </p>
+
+      <h2>Corrections</h2>
+      <p>
+        Substantive corrections are appended to the post with the date and what changed. Silent edits are limited to
+        typos and formatting. If a vendor changes a price or a limit, the post gets an updated date and the old figure
+        stays visible in the sentence where it was first stated.
+      </p>
+
+      <h2>Advertising and affiliates</h2>
+      <p>
+        A post may contain at most one link to a paid product, always marked as an affiliate link and always disclosed
+        in the box it sits in. Products are only linked when the post's subject is the product's subject. There is no
+        paid placement, no sponsored post, and no payment for a positive mention.
+      </p>
+
+      <h2>Privacy</h2>
+      <p>
+        No accounts, no newsletter tracking pixels, no third-party analytics beyond aggregate server logs. See the{' '}
+        <a href="/privacy/">privacy page</a> for the full list.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

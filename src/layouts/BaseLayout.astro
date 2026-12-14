@@ -1,0 +1,252 @@
+---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/instrument-sans/index.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
+import '../styles/global.css';
+import { SITE, NAV, ADSENSE } from '../consts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** article pages pass article */
+  type?: 'website' | 'article';
+  image?: string;
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  tags?: string[];
+  /** Page-specific structured data. WebSite and Organization come from here. */
+  jsonLd?: Record<string, unknown>[];
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description,
+  type = 'website',
+  image = '/ogp-default.png',
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  tags = [],
+  jsonLd = [],
+  bodyClass = '',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname.replace(/\/index\.html$/, '/'), SITE.url).href;
+const ogImage = image.startsWith('http') ? image : new URL(image, SITE.url).href;
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+
+const baseJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    url: SITE.url,
+    name: SITE.name,
+    description: SITE.description,
+    inLanguage: 'en',
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE.url}/#organization`,
+    name: SITE.name,
+    url: SITE.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL('/favicon.svg', SITE.url).href,
+    },
+  },
+];
+
+const allJsonLd = [...baseJsonLd, ...jsonLd];
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <meta name="robots" content="index, follow, max-image-preview:large" />}
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={SITE.locale} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {SITE.xHandle && <meta name="twitter:site" content={SITE.xHandle} />}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+    <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)" />
+
+    {ADSENSE.enabled && (
+      <>
+        <meta name="google-adsense-account" content={ADSENSE.client} />
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`}
+          crossorigin="anonymous"></script>
+      </>
+    )}
+
+    <script is:inline>
+      // Settle the theme before first paint so there is no flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    {allJsonLd.map((data) => (
+      <script type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+          <span class="brand__mark" aria-hidden="true">AA</span>
+          <span class="brand__name">{SITE.name}</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          {
+            NAV.filter((item) => item.href !== '/').map((item) => (
+              <a
+                href={item.href}
+                data-hide-sm={item.href === '/about/' ? 'true' : undefined}
+                aria-current={Astro.url.pathname === item.href || Astro.url.pathname.startsWith(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch colour theme" aria-pressed="false">
+            <svg class="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+            <svg class="icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__top">
+          <div>
+            <p class="site-footer__brand">{SITE.name}</p>
+            <p class="site-footer__tagline">{SITE.tagline}</p>
+            <p class="site-footer__tagline">
+              Prices, versions and limits are as we checked them on the date printed on each post. Vendors change
+              things, so confirm on the official page before you commit.
+            </p>
+          </div>
+          <div>
+            <h3>Contents</h3>
+            <ul>
+              <li><a href="/blog/">All notes</a></li>
+              <li><a href="/tags/">Topics</a></li>
+              <li><a href="/rss.xml">RSS feed</a></li>
+              <li><a href="/sitemap-index.xml">Sitemap</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>About</h3>
+            <ul>
+              <li><a href="/about/">About this site</a></li>
+              <li><a href="/contact/">Contact</a></li>
+              <li><a href="/editorial-policy/">Editorial policy</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Legal</h3>
+            <ul>
+              <li><a href="/privacy/">Privacy</a></li>
+              <li><a href="/ads.txt">ads.txt</a></li>
+              <li><a href="/llms.txt">llms.txt</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__note">
+          <p>
+            Some links to paid products are affiliate links, marked where they appear. If you buy through one, this
+            site may earn a commission at no extra cost to you. Nothing here is sponsored unless it says so.
+          </p>
+          <p>© {SITE.startYear}–{new Date().getFullYear()} {SITE.name}</p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        var root = document.documentElement;
+        var sync = function () {
+          btn.setAttribute('aria-pressed', root.dataset.theme === 'dark' ? 'true' : 'false');
+        };
+        sync();
+        btn.addEventListener('click', function () {
+          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          if (next === 'dark') root.dataset.theme = 'dark';
+          else delete root.dataset.theme;
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          sync();
+        });
+      })();
+    </script>
+
+    {
+      ADSENSE.enabled && (
+        <script is:inline>
+          (function () {
+            var slots = document.querySelectorAll('ins.adsbygoogle');
+            if (!slots.length) return;
+            var queue = (window.adsbygoogle = window.adsbygoogle || []);
+            for (var i = 0; i < slots.length; i++) queue.push({});
+          })();
+        </script>
+      )
+    }
+  </body>
+</html>

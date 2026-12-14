@@ -1,0 +1,43 @@
+---
+/**
+ * The one paid link a post may carry. Written as a note beside the argument,
+ * never as a banner, and always disclosed.
+ */
+interface Props {
+  label?: string;
+  title: string;
+  body: string;
+  href: string;
+  cta: string;
+  note?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  secondaryNote?: string;
+}
+
+const {
+  label = 'If you want the templates',
+  title,
+  body,
+  href,
+  cta,
+  note = 'Affiliate link: this site may earn a commission if you buy, at no extra cost to you.',
+  secondaryHref,
+  secondaryLabel,
+  secondaryNote,
+} = Astro.props;
+---
+
+<aside class="kit" aria-label="Related resource (paid)">
+  <span class="kit__label">{label}</span>
+  <p class="kit__title">{title}</p>
+  <p>{body}</p>
+  <div class="kit__actions">
+    <a class="btn" href={href} rel="sponsored noopener" target="_blank">{cta}</a>
+    {secondaryHref && secondaryLabel && (
+      <a class="btn btn--ghost" href={secondaryHref} target="_blank" rel="noopener">{secondaryLabel}</a>
+    )}
+  </div>
+  {secondaryNote && <p class="kit__note">{secondaryNote}</p>}
+  <p class="kit__note">{note}</p>
+</aside>

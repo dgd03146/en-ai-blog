@@ -1,0 +1,24 @@
+{
+  "name": "en-ai-blog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Applied Agents — an English blog on AI agents, harnesses and the work around them (Astro)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "seo": "python3 scripts/check_seo.py",
+    "slop": "python3 scripts/check_slop.py",
+    "ogp": "python3 scripts/make_ogp.py",
+    "new": "python3 scripts/new_post.py"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "astro": "^5.18.2"
+  }
+}

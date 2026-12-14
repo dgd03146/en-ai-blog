@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Not found" description="That page does not exist." noindex={true}>
+  <div class="container">
+    <div class="not-found">
+      <span class="page-head__kicker">404</span>
+      <h1>This page is not here</h1>
+      <p>The note may have moved. The archive lists everything that is published.</p>
+      <p><a class="btn" href="/blog/">All notes</a></p>
+    </div>
+  </div>
+</BaseLayout>

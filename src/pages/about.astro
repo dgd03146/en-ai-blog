@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout
+  title={`About | ${SITE.name}`}
+  description={`Who writes ${SITE.name}, what gets covered, and how each post is checked before it is published.`}
+>
+  <div class="container">
+    <header class="page-head page-head--rule">
+      <span class="page-head__kicker">Colophon</span>
+      <h1>About</h1>
+      <p>One editor, a fixed set of checks, and a preference for primary sources over press releases.</p>
+    </header>
+
+    <div class="static">
+      <h2>What this is</h2>
+      <p>
+        {SITE.name} is a working notebook about AI agents in software teams. The posts are about the boring parts that
+        decide whether an agent helps: the instruction file at the root of the repository, the tools it is allowed to
+        call, the review step that catches what it got wrong, and the supply chain behind every package it pulls in.
+      </p>
+      <p>
+        It is written for engineers who already have an agent running and want to keep it useful, and for the people who
+        review its output. No launch coverage, no benchmark leaderboards, no listicles of tools nobody keeps using.
+      </p>
+
+      <h2>How posts are made</h2>
+      <ul>
+        <li>Every claim about a version, price, limit or behaviour comes from a primary source linked at the end.</li>
+        <li>Numbers include their method: what was measured, on which date, with which command.</li>
+        <li>Where a command can be run, it is run, and the output is pasted unedited.</li>
+        <li>Drafts go through two rewrite passes against a written list of tells, then a five-part score. Posts below the bar are rebuilt, not published.</li>
+        <li>Nothing is invented to fill a paragraph. A thin section gets cut.</li>
+      </ul>
+
+      <h2>Who writes it</h2>
+      <p>
+        {SITE.author} is a front-end engineer who builds and maintains agents and their tooling in production. The
+        guidance here comes from that work: configuration that survived months of daily use, and mistakes that shipped.
+      </p>
+
+      <h2>Money</h2>
+      <p>
+        Some posts link to paid templates or kits. Those links are marked as affiliate links where they appear, and a
+        post only carries one when the product is what the post is about. <a href="/editorial-policy/">The editorial
+        policy</a> spells out the rest.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

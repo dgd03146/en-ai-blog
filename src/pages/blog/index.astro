@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SITE, CATEGORY_LABELS } from '../../consts';
+import { pad2 } from '../../lib/format';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)
+);
+
+const groups = posts.reduce<Record<string, typeof posts>>((acc, post) => {
+  (acc[post.data.category] ??= []).push(post);
+  return acc;
+}, {});
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `All notes | ${SITE.name}`,
+    url: new URL('/blog/', SITE.url).href,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: posts.length,
+      itemListElement: posts.map((post, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: new URL(`/blog/${post.id}/`, SITE.url).href,
+        name: post.data.title,
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout
+  title={`All notes | ${SITE.name}`}
+  description={`Every note published on ${SITE.name}: agent instruction files, harness design, MCP supply-chain risk and the tools around them, newest first.`}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <header class="page-head page-head--rule">
+      <span class="page-head__kicker">Archive</span>
+      <h1>All notes</h1>
+      <p>{pad2(posts.length)} notes, newest first, grouped by section.</p>
+    </header>
+
+    <section class="departments" aria-label="Browse by section">
+      <div class="departments__head">
+        <h2>Sections<span class="en">Filed under</span></h2>
+        <a class="section-head__note" href="/tags/">All topics</a>
+      </div>
+      <ul class="departments__list">
+        {
+          Object.entries(groups).map(([slug, items]) => (
+            <li>
+              <a href={`#${slug}`}>
+                <span class="departments__name">{CATEGORY_LABELS[slug] ?? slug}</span>
+                <span class="departments__count">{pad2(items.length)}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <div class="page-body">
+      {
+        Object.entries(groups).map(([slug, items]) => (
+          <section id={slug}>
+            <div class="cat-head">
+              <h2>{CATEGORY_LABELS[slug] ?? slug}</h2>
+              <span>{pad2(items.length)} notes</span>
+            </div>
+            <ol class="ledger ledger--compact">
+              {items.map((post, i) => (
+                <PostCard post={post} index={i} />
+              ))}
+            </ol>
+          </section>
+        ))
+      }
+    </div>
+
+    <AdSlot position="bottom" minHeight={250} />
+  </div>
+</BaseLayout>

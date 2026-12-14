@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout
+  title={`Privacy | ${SITE.name}`}
+  description={`What ${SITE.name} stores, what it does not, and which third parties see a request.`}
+>
+  <div class="container">
+    <header class="page-head page-head--rule">
+      <span class="page-head__kicker">Legal</span>
+      <h1>Privacy</h1>
+      <p>Last reviewed 15 December 2026.</p>
+    </header>
+
+    <div class="static">
+      <h2>What this site stores</h2>
+      <p>
+        The site is static. There are no accounts, no comments and no newsletter. The only value stored in your browser
+        is your colour theme preference (<code>localStorage</code>, key <code>theme</code>), which never leaves your
+        device.
+      </p>
+
+      <h2>Server logs</h2>
+      <p>
+        The site is served by Vercel, which records ordinary request logs (IP address, user agent, path, timestamp) for
+        security and abuse prevention. Those logs are governed by Vercel's privacy policy.
+      </p>
+
+      <h2>Advertising</h2>
+      <p>
+        When advertising is enabled, Google AdSense may set cookies to select and measure ads. Until an AdSense client
+        id is configured, no advertising script is loaded and no advertising cookie is set.
+      </p>
+
+      <h2>Affiliate links</h2>
+      <p>
+        Links to paid products carry a campaign parameter so a sale can be attributed. Following one takes you to the
+        vendor's site, where that vendor's privacy policy applies.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this page: <a href="/contact/">contact</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# env
+.env
+.env.local
+.env.*.local
+
+# vercel
+.vercel/
+
+# logs / os
+*.log
+.DS_Store
+
+# python
+__pycache__/
+*.pyc
+
+# OGP fonts (fetched by scripts/fetch_fonts.sh, about 4 MB)
+assets/fonts/*.ttf
+assets/fonts/*.otf

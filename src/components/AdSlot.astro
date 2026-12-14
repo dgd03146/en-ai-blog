@@ -1,0 +1,30 @@
+---
+import { ADSENSE } from '../consts';
+
+interface Props {
+  /** top: above the body, inArticle: between sections, bottom: end of article */
+  position: 'top' | 'inArticle' | 'bottom';
+  /** Reserve height so the layout does not jump when the ad lands */
+  minHeight?: number;
+}
+
+const { position, minHeight = 280 } = Astro.props;
+const slot = ADSENSE.slots[position === 'inArticle' ? 'inArticle' : position];
+const show = Boolean(ADSENSE.client && slot);
+---
+
+{
+  show && (
+    <aside class={`ad ad--${position === 'inArticle' ? 'top' : position}`} aria-label="Advertisement">
+      <span class="ad__label">Advertisement</span>
+      <ins
+        class="adsbygoogle"
+        style={`display:block;min-height:${minHeight}px`}
+        data-ad-client={ADSENSE.client}
+        data-ad-slot={slot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+    </aside>
+  )
+}

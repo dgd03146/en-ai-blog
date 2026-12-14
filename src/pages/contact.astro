@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout
+  title={`Contact | ${SITE.name}`}
+  description={`Corrections, questions and tips for ${SITE.name}.`}
+>
+  <div class="container">
+    <header class="page-head page-head--rule">
+      <span class="page-head__kicker">Contact</span>
+      <h1>Corrections and questions</h1>
+      <p>If a version, price or command in a post is wrong, say which post and what you saw. Corrections get a dated note in the article.</p>
+    </header>
+
+    <div class="static">
+      {
+        SITE.email ? (
+          <p>
+            Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+          </p>
+        ) : (
+          <p>
+            The contact address is being set up. Until it is live, corrections can be raised through the repository
+            that publishes this site.
+          </p>
+        )
+      }
+      <h2>What helps</h2>
+      <ul>
+        <li>The post URL and the sentence you are questioning.</li>
+        <li>The primary source that shows something different, with its date.</li>
+        <li>Your environment if the issue is a command: OS, tool version, and the exact output.</li>
+      </ul>
+      <p>We do not accept paid placement, guest posts, or link insertions.</p>
+    </div>
+  </div>
+</BaseLayout>

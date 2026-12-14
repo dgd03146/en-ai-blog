@@ -1,0 +1,51 @@
+---
+/**
+ * Opening spread: variant="lead" is the large piece, variant="side" the stacked ones.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { formatDateDot, indexNumber, readingTime } from '../lib/format';
+import { CATEGORY_LABELS } from '../consts';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  variant?: 'lead' | 'side';
+  index?: number;
+}
+
+const { post, variant = 'lead', index = 0 } = Astro.props;
+const { title, description, pubDate, category } = post.data;
+const categoryLabel = CATEGORY_LABELS[category] ?? category;
+const minutes = readingTime(post.body ?? '');
+const href = `/blog/${post.id}/`;
+---
+
+{
+  variant === 'lead' ? (
+    <article>
+      <a class="feature-lead" href={href}>
+        <div class="feature-lead__meta">
+          <span class="feature-lead__cat">{categoryLabel}</span>
+          <time class="feature-lead__date" datetime={pubDate.toISOString()}>
+            {formatDateDot(pubDate)}
+          </time>
+          <span class="feature-lead__date">{minutes} min</span>
+        </div>
+        <h3>{title}</h3>
+        <p class="feature-lead__dek">{description}</p>
+        <span class="feature-lead__more">Read the note</span>
+      </a>
+    </article>
+  ) : (
+    <li>
+      <a class="feature-side__item" href={href}>
+        <div class="feature-side__meta">
+          <span class="feature-side__no">{indexNumber(index)}</span>
+          <span>{categoryLabel}</span>
+          <time datetime={pubDate.toISOString()}>{formatDateDot(pubDate)}</time>
+        </div>
+        <h3>{title}</h3>
+        <p class="feature-side__dek">{description}</p>
+      </a>
+    </li>
+  )
+}

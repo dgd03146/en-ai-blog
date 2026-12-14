@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "zotero": { "command": "uvx", "args": ["zotero-mcp-server", "serve"] },
+    "github": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-github"] },
+    "filesystem": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem@2026.11.3", "/Users/me/code"] },
+    "notes": { "command": "python3", "args": ["/Users/me/mcp/notes_server.py"] },
+    "search": { "command": "docker", "args": ["run", "ghcr.io/acme/search-mcp:latest"] },
+    "linear": { "command": "uvx", "args": ["mcp-linear==0.9.2"] }
+  }
+}

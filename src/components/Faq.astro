@@ -1,0 +1,33 @@
+---
+/**
+ * FAQ block. The FAQPage structured data is built on the article page
+ * from the same front matter, so the two never drift.
+ */
+interface Props {
+  items: { q: string; a: string }[];
+  title?: string;
+}
+
+const { items, title = 'Questions we get' } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="faq" aria-labelledby="faq-heading">
+      <h2 class="faq__title" id="faq-heading">
+        {title}
+        <span class="en">FAQ</span>
+      </h2>
+      <div>
+        {items.map((item) => (
+          <details class="faq__item">
+            <summary class="faq__q">{item.q}</summary>
+            <div class="faq__a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}

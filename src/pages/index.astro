@@ -1,0 +1,165 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Feature from '../components/Feature.astro';
+import PostCard from '../components/PostCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE, CATEGORY_LABELS } from '../consts';
+import { formatDateDot, formatMonthShort, pad2 } from '../lib/format';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)
+);
+
+const featured = posts.slice(0, 3);
+const latestUpdate = posts.reduce<Date | null>((acc, p) => {
+  const d = p.data.updatedDate ?? p.data.pubDate;
+  return !acc || d > acc ? d : acc;
+}, null);
+
+const categories = Object.entries(
+  posts.reduce<Record<string, number>>((acc, p) => {
+    acc[p.data.category] = (acc[p.data.category] ?? 0) + 1;
+    return acc;
+  }, {})
+).sort((a, b) => b[1] - a[1]);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${SITE.name} latest notes`,
+    itemListElement: posts.slice(0, 10).map((post, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: new URL(`/blog/${post.id}/`, SITE.url).href,
+      name: post.data.title,
+    })),
+  },
+];
+---
+
+<BaseLayout title={`${SITE.name} | ${SITE.tagline}`} description={SITE.description} jsonLd={jsonLd}>
+  <section class="masthead">
+    <div class="container">
+      <div class="masthead__issue">
+        <span class="mono">Field notes on applied AI</span>
+        <span class="mono">Vol. 01 / {formatMonthShort(latestUpdate ?? new Date())}</span>
+        <span class="mono masthead__issue-end masthead__issue-place">Seoul, KR</span>
+      </div>
+
+      <h1 class="masthead__title">
+        {SITE.name}
+        <em>Agents are only as good as the instructions, tools and gates around them.</em>
+      </h1>
+
+      <div class="masthead__foot">
+        <p class="masthead__lede">
+          Most writing about agents stops at the demo. This one starts where the demo breaks: the instruction file
+          nobody reviews, the MCP server nobody pinned, the review queue that quietly fills with confident code.
+          Every note is checked against primary sources and says when.
+        </p>
+        <ul class="masthead__stats">
+          <li><span class="label">Notes</span><span class="value">{pad2(posts.length)}</span></li>
+          {latestUpdate && (
+            <li>
+              <span class="label">Updated</span>
+              <span class="value">{formatDateDot(latestUpdate)}</span>
+            </li>
+          )}
+          <li><a href="/rss.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section class="feature" aria-labelledby="feature-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="feature-heading">In this issue<span class="en">Featured</span></h2>
+            <a href="/blog/">All notes</a>
+          </div>
+
+          <div class="feature__grid">
+            <Feature post={featured[0]} variant="lead" index={0} />
+            <ul class="feature-side">
+              {featured.slice(1).map((post, i) => <Feature post={post} variant="side" index={i + 1} />)}
+            </ul>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="index" aria-labelledby="index-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="index-heading">The ledger<span class="en">Index</span></h2>
+        <span class="section-head__note">{pad2(posts.length)} notes</span>
+      </div>
+
+      <ol class="ledger">
+        <li class="ledger__head" aria-hidden="true">
+          <span>No.</span>
+          <span>Note</span>
+          <span>Section</span>
+          <span class="ledger__date">Date</span>
+        </li>
+        {posts.map((post, i) => <PostCard post={post} index={i} />)}
+      </ol>
+    </div>
+  </section>
+
+  <div class="container">
+    <AdSlot position="bottom" minHeight={250} />
+  </div>
+
+  {
+    categories.length > 0 && (
+      <section class="departments" aria-labelledby="departments-heading">
+        <div class="container">
+          <div class="departments__head">
+            <h2 id="departments-heading">Sections<span class="en">Filed under</span></h2>
+            <a class="section-head__note" href="/tags/">All topics</a>
+          </div>
+          <ul class="departments__list">
+            {categories.map(([slug, count]) => (
+              <li>
+                <a href={`/blog/#${slug}`}>
+                  <span class="departments__name">{CATEGORY_LABELS[slug] ?? slug}</span>
+                  <span class="departments__count">{pad2(count)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="colophon-heading">
+    <div class="container">
+      <div class="colophon">
+        <h2 class="colophon__title" id="colophon-heading">How this is written</h2>
+        <div class="colophon__body">
+          <p>
+            Every post starts from something we can open: a release note, a repository, a vendor document, a file we
+            measured ourselves. Numbers carry their method (what was measured, on what date, with which command), and
+            anything we could not check is left out rather than guessed at.
+          </p>
+          <p>
+            Drafts are rewritten twice against a fixed list of writing tells, then scored before publishing. The
+            process, and the paid links, are public.
+          </p>
+          <ul class="colophon__links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/editorial-policy/">Editorial policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,64 @@
+---
+/**
+ * Contents list. Fixed in the left rail on wide screens, folded above the
+ * body of the article on narrow ones.
+ */
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+interface Group {
+  heading: MarkdownHeading;
+  children: MarkdownHeading[];
+}
+
+const filtered = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const groups: Group[] = [];
+for (const h of filtered) {
+  if (h.depth === 2 || groups.length === 0) {
+    groups.push({ heading: h, children: [] });
+  } else {
+    groups[groups.length - 1].children.push(h);
+  }
+}
+---
+
+{
+  filtered.length >= 2 && (
+    <details class="toc">
+      <summary class="toc__summary">Contents</summary>
+      <nav aria-label="Contents">
+        <ol>
+          {groups.map((group) => (
+            <li>
+              <a href={`#${group.heading.slug}`}>{group.heading.text}</a>
+              {group.children.length > 0 && (
+                <ul>
+                  {group.children.map((child) => (
+                    <li>
+                      <a href={`#${child.slug}`}>{child.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+    <script is:inline>
+      // Wide screens get the list open; narrow ones keep it folded.
+      (function () {
+        var tocs = document.querySelectorAll('details.toc');
+        if (!tocs.length) return;
+        try {
+          if (!window.matchMedia('(min-width: 961px)').matches) return;
+          for (var i = 0; i < tocs.length; i++) tocs[i].open = true;
+        } catch (e) {}
+      })();
+    </script>
+  )
+}

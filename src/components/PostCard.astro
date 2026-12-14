@@ -1,0 +1,27 @@
+---
+/**
+ * One row of the ledger. Used on the home index, the archive and related posts.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { formatDateDot, indexNumber } from '../lib/format';
+import { CATEGORY_LABELS } from '../consts';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  /** Position in the list, 0-based, rendered as 01, 02 ... */
+  index?: number;
+}
+
+const { post, index } = Astro.props;
+const { title, pubDate, category } = post.data;
+const categoryLabel = CATEGORY_LABELS[category] ?? category;
+---
+
+<li>
+  <a class="ledger__row" href={`/blog/${post.id}/`}>
+    <span class="ledger__no" aria-hidden="true">{index === undefined ? '·' : indexNumber(index)}</span>
+    <span class="ledger__title">{title}</span>
+    <span class="ledger__cat">{categoryLabel}</span>
+    <time class="ledger__date" datetime={pubDate.toISOString()}>{formatDateDot(pubDate)}</time>
+  </a>
+</li>
