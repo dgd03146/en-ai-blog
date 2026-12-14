@@ -36,7 +36,7 @@ That is not a moral failing. Prohibitions are memorable, and a bad action is eas
 
 ## What was measured
 
-I fixed a list of 22 public repositories, fetched their root `AGENTS.md` and `.github/AGENTS.md` from the default branch on 15 December 2026, and measured each file with a script in the repository that publishes this post. Token counts use the `o200k_base` tokenizer, which is one tokenizer among several; another one will land within a few percent, and the ranking will not move.
+I fixed a list of 22 public repositories. On 15 December 2026 I fetched each root `AGENTS.md` and `.github/AGENTS.md` from the default branch and measured it with a script kept in the repository that publishes this post. Token counts use the `o200k_base` tokenizer, which is one tokenizer among several; another one will land within a few percent, and the ranking will not move.
 
 The list is biased on purpose. These are repositories with a lot of contributors and a public reputation for engineering discipline, which makes them the best case for the format, not the average case.
 
@@ -70,7 +70,7 @@ Star counts were read from the GitHub API on the same day. The full numbers, inc
 
 ## The middle is modest, the tail is not
 
-Four files run past 300 lines: next.js at 535, pnpm at 414, oxc at 344 and the MCP servers repository at 849. Five sit under 55 lines. The distribution has a long right tail and a floor around 50 lines, which matches how people write these files: the first version is a page, and every incident adds a paragraph.
+Four files run past 300 lines: the MCP servers repository at 849, next.js at 535, pnpm at 414 and oxc at 344. Five sit under 55 lines. Apart from the seven-line pointer file, the floor is around 50 lines, and the right tail keeps going. That matches how people write these files: the first version is a page, and every incident adds a paragraph.
 
 The 849-line file is the one to study, because it is the one that hits a hard limit. Codex concatenates the instruction chain and stops adding files once the combined size reaches `project_doc_max_bytes`, which defaults to 32 KiB. At the density of this sample, 32 KiB is about 7,500 tokens. The MCP servers file is 57,952 bytes and 13,770 tokens, so on a default Codex install more than 40 percent of it never reaches the model. Which 40 percent depends on what the agent reads first.
 
@@ -82,15 +82,15 @@ Eight of the 23 files contain no fenced code block. Five never name a test comma
 
 The gap matters because of how these files are used. The AGENTS.md project calls the file a README for agents and says an agent will run the checks you list and fix failures before finishing. Codex's own documentation recommends putting build and test commands in it. A file that describes style preferences but never says `pnpm test` hands the agent a task with no finish line.
 
-Two files show the split cleanly. `astral-sh/uv` is 55 lines with no headings and no code block, and it still names the test command; the file reads like a note passed between colleagues. `biomejs/biome` is 87 lines with ten headings and no code block, and names neither test nor lint. The structured file is the easier one to read and the less useful one to execute.
+Two files show the split cleanly. `astral-sh/uv` is 55 lines with no H2 headings and no code block, and it still names the test command; the file reads like a note passed between colleagues. `biomejs/biome` is 87 lines with ten headings and no code block, and names neither test nor lint. The structured file is the easier one to read and the less useful one to execute.
 
-Structure is not a substitute for a command. Two files have no H2 at all, and the flattest of them, the seven-line VS Code file, is honest about its job: it points at other documents instead of restating them. That is a legitimate design, and it is different from a 200-line file with no way to check the work.
+Structure is not a substitute for a command. Two files have no H2 at all, and the shortest, the seven-line VS Code file, is honest about its job: it points at other documents instead of restating them. That is a legitimate design, and it is different from a 200-line file with no way to check the work.
 
 ## Prohibitions outnumber instructions six to one
 
-Totals across the sample: 122 "never", 175 "do not" or "don't", 50 "always", and 48 "must". Seven of the 23 files use "must" more than "never", and four of those are under 80 lines.
+Totals across the sample: 122 "never", 175 "do not" or "don't", 50 "always", and 48 "must". Seven files use "must" more than "never", but none leans on it: the widest margin is six mentions against two, in the OpenHands file.
 
-There is a good reason for the imbalance. A rule that names a forbidden action is testable in review: either the diff touches `dist/` or it does not. "Be careful with migrations" is not. The strongest files in the sample pair the prohibition with the safe path, which is the pattern OpenAI recommends for code review rules: name the behaviour to flag, then the exception that makes it acceptable.
+There is a good reason for the imbalance. A rule that names a forbidden action is testable in review: either the diff touches `dist/` or it does not. "Be careful with migrations" is not. The strongest files in the sample pair the prohibition with the safe path. That is also the pattern OpenAI recommends for code review rules: name the behaviour to flag, then the exception that makes it acceptable.
 
 The weaker pattern is a prohibition with no scope. "Never commit secrets" in a 500-line file gives the agent no way to tell whether writing a `.env.example` counts. A path or a threshold fixes it: never write to `.env`, always add new variables to `.env.example`.
 
@@ -100,13 +100,13 @@ Length alone does not decide whether a file works, so the numbers suggest a shap
 
 Keep the root file near 150 lines. Median here is 136, and 150 lines lands around 2,400 tokens, well inside Codex's default cap and small enough to reread on every task. Put procedures that run once per quarter in `docs/`, and let the root file point at them by path. Use nested files for subprojects, since both the AGENTS.md project and Codex document the nearest file as the one that applies, and Codex reads at most one file per directory.
 
-The instruction file is only half of what grants an agent power; the MCP config is the other half, and [the zotero-mcp-server incident](/blog/zotero-mcp-server-release-pipeline/) is what an unpinned entry in that file cost.
+An instruction file grants less power than the MCP config beside it. [The zotero-mcp-server incident](/blog/zotero-mcp-server-release-pipeline/) is what an unpinned entry in that config cost.
 
 Duplicate content is the other cost. Four files in the sample repeat a line of 40 characters or more, which is usually a section that was copied during a merge. It is harmless once and corrosive over a year, because the two copies drift and the agent has no way to know which one is current. A single source of truth with the other files linking to it is the version that survives.
 
 ## Check the file you have
 
-The free [AGENTS.md Linter](https://dgd03146.github.io/agents-md-checker/) scores a pasted file out of 100 across 12 checks, including whether it has runnable verification commands, whether forbidden actions are named explicitly, whether the context budget fits, and whether `AGENTS.md` and `CLAUDE.md` disagree. It runs in the browser and uploads nothing.
+The free [AGENTS.md Linter](https://dgd03146.github.io/agents-md-checker/) scores a pasted file out of 100 across 12 checks. Four of them map to the gaps above: runnable verification commands, forbidden actions named explicitly, the context budget, and disagreement between `AGENTS.md` and `CLAUDE.md`. It runs in the browser and uploads nothing.
 
 The measurement in this post is reproducible with two commands:
 
@@ -124,4 +124,4 @@ The second one is from the note on [how an MCP server shipped malware from its o
 3. [Codex base instructions, AGENTS.md spec](https://github.com/openai/codex/blob/main/codex-rs/protocol/src/prompts/base_instructions/default.md), how scoped files apply to touched files.
 4. [GitHub REST API: repositories](https://docs.github.com/en/rest/repos/repos), source of the default branch and star counts.
 5. [tiktoken](https://github.com/openai/tiktoken), the `o200k_base` tokenizer used for the counts.
-6. [The dataset and script](https://github.com/dgd03146/en-ai-blog/tree/master/data), `agents-md-2026-12-15.json` and `scripts/measure_agents_md.py`.
+6. [The dataset and script](https://github.com/dgd03146/en-ai-blog/tree/main/data), `agents-md-2026-12-15.json` and `scripts/measure_agents_md.py`.

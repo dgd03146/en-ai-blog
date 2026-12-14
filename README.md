@@ -43,5 +43,5 @@ A post is published only when all of these pass:
 3. Set `factChecked` to the date the sources were checked
 4. Generate the OGP image, run both gates, build, commit, push
 
-Vercel deploys `master` on push. Do not add `.github/workflows/` files: the GitHub app used here
+Vercel deploys `main` on push. Do not add `.github/workflows/` files: the GitHub app used here
 has no workflow permission.

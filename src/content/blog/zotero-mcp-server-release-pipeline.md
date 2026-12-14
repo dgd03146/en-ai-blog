@@ -33,7 +33,7 @@ promo:
 
 On 10 December, `zotero-mcp-server` 0.18.1 spent two hours and forty-six minutes on PyPI carrying a downloader. The project's own release workflow built it. The provenance attestation was accurate. The tag it came from was pushed to the maintainer's GitHub account, and the maintainer says that account was stolen.
 
-That combination is the part worth sitting with. Every check that a package registry now offers would have passed, because the attacker did not need to forge any of them. They needed a session, a tag and a workflow that had no second person in it.
+That combination is the part worth sitting with. Every registry-side check passed, because the attacker did not need to forge any of them. They needed a session, a tag and a workflow that had no second person in it.
 
 For anyone with an MCP client, the interesting failure is narrower than "dependency risk". The client starts servers for you. If the config says `uvx zotero-mcp-server serve`, it resolves the newest version at start time, launches it, and the tool call that follows looks ordinary.
 
@@ -63,9 +63,9 @@ Trusted publishing is a real improvement. PyPI mints a short-lived token from th
 
 What it does not say is who sat at the keyboard. A tag pushed with a stolen session produces a valid attestation for code the maintainer never wrote. StepSecurity put the distinction plainly: provenance proved where the package was built, not that the code was safe.
 
-The missing control is boring and well known. A GitHub environment with a required reviewer on the publish job would have stopped the release, because the push came from an account, not from a person approving a deployment. The maintainer's follow-up lists something similar: a second approval for releases, no binaries in the repository, container images only for tagged releases.
+The missing control is boring and well known. A GitHub environment with a required reviewer on the publish job would have interrupted it, because the workflow would wait for a person, and the push came from an account rather than a person. The maintainer's follow-up lists something similar: a second approval for releases, no binaries in the repository, container images only for tagged releases.
 
-For consumers, one more detail matters. The same two commits fed the GitHub release, the MCP Registry entry and the `ghcr.io/54yyyu/zotero-mcp` images, whose `latest`, `main`, `0.18` and `0.18.1` tags were rebuilt from them. The registry entry was hard-deleted and the namespace blocked the next day. Container users had no signal at all from PyPI's quarantine.
+For consumers, one more detail matters. The same two commits fed the GitHub release, the MCP Registry entry and the `ghcr.io/54yyyu/zotero-mcp` images, whose `latest`, `main`, `0.18` and `0.18.1` tags were rebuilt from them. The registry entry was hard-deleted and the namespace blocked within hours. Container users had no signal at all from PyPI's quarantine.
 
 ## Your client starts the server for you
 
@@ -85,7 +85,7 @@ The guard was a file, not a prompt. The loader only ran if `~/.config/zotero-mcp
 
 `uvx` makes this sharper than a normal dependency. It runs a tool in a temporary, isolated environment, and the documentation is explicit that a version can be requested with `command@version` or `--from 'package==1.2.3'`. Without that, the resolver picks the latest, and a cache may or may not save you. The maintainer's advice is not to reason about which copy you got but to look for the dropped files.
 
-## Three checks on the config, not the package
+## Five controls on the config, not the package
 
 Pinning is the one that matters here, and it is a config change, not a policy statement. A pinned client that was running 0.18.0 on 10 December had nothing to download, because it never asked for a newer version.
 
@@ -134,11 +134,11 @@ PyPI's current metadata shows 0.18.0 as the latest release, uploaded on 9 Decemb
 
 ## What this does not prove
 
-Socket's dynamic analysis found that the Windows payload could not load on any x64 build they tested, and that the macOS bootstrap could not resolve its command hosts. Both runs stopped early. Socket is careful about what that means: it shows where their executions ended, not that every exposed machine stopped in the same place, and not that the operator could not fix the payload and upload it again.
+Socket's dynamic analysis found that the Windows payload could not load on any x64 build they tested, and that the macOS bootstrap could not resolve its command hosts. Both runs stopped early. Socket is careful about what that means. It shows where their executions ended, not that every exposed machine stopped in the same place. Nor does it rule out a fixed payload uploaded again.
 
 Two other things stay unknown. Nobody has published a count of machines that ran 0.18.1. And the credential theft is suspected rather than proven by forensics, though the account activity is consistent with it.
 
-The lesson that survives all of that is small and repeatable. For a tool your client launches at startup, the version in the config is the security boundary. Treat it like one, and review the file that lets an agent change it. If you want a starting point for that file rather than a blank page, the [AGENTS.md Linter](https://dgd03146.github.io/agents-md-checker/) scores a draft against the twelve checks that decide whether an agent can follow it, and [the note on instruction-file length](/blog/agents-md-length-budget/) is about the budget it enforces.
+The lesson that survives all of that is small and repeatable. For a tool your client launches at startup, the version in the config is the security boundary. Treat it like one, and review the file that lets an agent change it. If you want a starting point for that file rather than a blank page, the [AGENTS.md Linter](https://dgd03146.github.io/agents-md-checker/) scores a draft against the twelve checks that decide whether an agent can follow it. [The note on instruction-file length](/blog/agents-md-length-budget/) covers the budget it enforces.
 
 ## Sources
 
