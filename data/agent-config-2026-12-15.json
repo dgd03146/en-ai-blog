@@ -1,0 +1,508 @@
+{
+  "collected_at": "2026-12-15",
+  "method": "Paths listed from each repository's default-branch tree, file bytes fetched from raw.githubusercontent.com, classified by scripts/scan_agent_config.py.",
+  "summary": {
+    "repos": 22,
+    "repos_with_agent_config": 15,
+    "files": 28,
+    "executes": 8,
+    "repos_with_executes": 6,
+    "by_path": {
+      ".claude/settings.json": {
+        "files": 7,
+        "executes": 5
+      },
+      ".mcp.json": {
+        "files": 3,
+        "executes": 3
+      },
+      ".devcontainer/devcontainer.json": {
+        "files": 8,
+        "executes": 0
+      },
+      ".vscode/tasks.json": {
+        "files": 6,
+        "executes": 0
+      },
+      ".cursor/rules/*.mdc": {
+        "files": 2,
+        "executes": 0
+      },
+      ".cursorrules": {
+        "files": 1,
+        "executes": 0
+      },
+      ".gemini/settings.json": {
+        "files": 1,
+        "executes": 0
+      }
+    },
+    "ioc_hits": []
+  },
+  "repos": [
+    {
+      "repo": "modelcontextprotocol/servers",
+      "branch": "main",
+      "commit": "2026-12-13T09:08:17Z",
+      "stars": 92871,
+      "files": 2
+    },
+    {
+      "repo": "block/goose",
+      "branch": "main",
+      "commit": "2026-12-15T00:30:12Z",
+      "stars": 57678,
+      "files": 1
+    },
+    {
+      "repo": "microsoft/vscode",
+      "branch": "main",
+      "commit": "2026-12-15T01:16:42Z",
+      "stars": 195561,
+      "files": 3
+    },
+    {
+      "repo": "vercel/next.js",
+      "branch": "canary",
+      "commit": "2026-12-15T00:52:03Z",
+      "stars": 144023,
+      "files": 2
+    },
+    {
+      "repo": "withastro/astro",
+      "branch": "main",
+      "commit": "2026-12-14T22:48:13Z",
+      "stars": 64599,
+      "files": 2
+    },
+    {
+      "repo": "sveltejs/svelte",
+      "branch": "main",
+      "commit": "2026-12-15T00:58:24Z",
+      "stars": 90170,
+      "files": 0
+    },
+    {
+      "repo": "TanStack/query",
+      "branch": "main",
+      "commit": "2026-12-15T01:12:14Z",
+      "stars": 50717,
+      "files": 0
+    },
+    {
+      "repo": "biomejs/biome",
+      "branch": "main",
+      "commit": "2026-12-14T22:53:53Z",
+      "stars": 26367,
+      "files": 1
+    },
+    {
+      "repo": "oxc-project/oxc",
+      "branch": "main",
+      "commit": "2026-12-15T00:12:27Z",
+      "stars": 23850,
+      "files": 2
+    },
+    {
+      "repo": "astral-sh/uv",
+      "branch": "main",
+      "commit": "2026-12-14T23:31:27Z",
+      "stars": 93236,
+      "files": 0
+    },
+    {
+      "repo": "astral-sh/ruff",
+      "branch": "main",
+      "commit": "2026-12-15T00:41:05Z",
+      "stars": 51904,
+      "files": 1
+    },
+    {
+      "repo": "pnpm/pnpm",
+      "branch": "main",
+      "commit": "2026-12-15T01:07:33Z",
+      "stars": 37268,
+      "files": 1
+    },
+    {
+      "repo": "storybookjs/storybook",
+      "branch": "next",
+      "commit": "2026-12-14T23:27:42Z",
+      "stars": 91948,
+      "files": 3
+    },
+    {
+      "repo": "nrwl/nx",
+      "branch": "master",
+      "commit": "2026-12-15T00:36:38Z",
+      "stars": 29497,
+      "files": 3
+    },
+    {
+      "repo": "cline/cline",
+      "branch": "main",
+      "commit": "2026-12-13T10:31:22Z",
+      "stars": 72253,
+      "files": 2
+    },
+    {
+      "repo": "All-Hands-AI/OpenHands",
+      "branch": "main",
+      "commit": "2026-12-15T00:14:27Z",
+      "stars": 95554,
+      "files": 0
+    },
+    {
+      "repo": "charmbracelet/crush",
+      "branch": "main",
+      "commit": "2026-12-15T00:51:50Z",
+      "stars": 29700,
+      "files": 0
+    },
+    {
+      "repo": "sst/opencode",
+      "branch": "dev",
+      "commit": "2026-12-15T01:19:15Z",
+      "stars": 233101,
+      "files": 0
+    },
+    {
+      "repo": "browser-use/browser-use",
+      "branch": "main",
+      "commit": "2026-12-14T11:26:35Z",
+      "stars": 123481,
+      "files": 0
+    },
+    {
+      "repo": "tldraw/tldraw",
+      "branch": "main",
+      "commit": "2026-12-14T12:18:50Z",
+      "stars": 51861,
+      "files": 1
+    },
+    {
+      "repo": "supabase/supabase",
+      "branch": "master",
+      "commit": "2026-12-15T00:40:38Z",
+      "stars": 115982,
+      "files": 2
+    },
+    {
+      "repo": "calcom/cal.com",
+      "branch": "main",
+      "commit": "2026-11-13T19:35:07Z",
+      "stars": 50842,
+      "files": 2
+    }
+  ],
+  "files": [
+    {
+      "path": ".claude/settings.json",
+      "bytes": 269,
+      "blob": "20eb8a2492da1e3746cc72d67d2352f18dd93c93",
+      "class": "executes",
+      "trigger": "SessionStart",
+      "detail": "node \"$CLAUDE_PROJECT_DIR/scripts/session-instructions-check.mjs\"",
+      "ioc": [],
+      "repo": "modelcontextprotocol/servers",
+      "branch": "main"
+    },
+    {
+      "path": ".mcp.json",
+      "bytes": 123,
+      "blob": "5f68642aa159fa1582f62b8b0d914694d3eebc36",
+      "class": "executes",
+      "trigger": "launch on connect",
+      "detail": "mcp-docs",
+      "ioc": [],
+      "repo": "modelcontextprotocol/servers",
+      "branch": "main"
+    },
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "bytes": 631,
+      "blob": "3abb5937634259bf8837187d99145c5dfbc247dd",
+      "class": "inert",
+      "trigger": "",
+      "detail": "configuration only",
+      "ioc": [],
+      "repo": "block/goose",
+      "branch": "main"
+    },
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "bytes": 1250,
+      "blob": "874a814fbbfa62ba6edb12845b7ce5d56fa403a8",
+      "class": "inert",
+      "trigger": "",
+      "detail": "configuration only",
+      "ioc": [],
+      "repo": "microsoft/vscode",
+      "branch": "main"
+    },
+    {
+      "path": ".mcp.json",
+      "bytes": 280,
+      "blob": "4c631f53de8d6a24ec9db57917c5802f1a468a6e",
+      "class": "executes",
+      "trigger": "launch on connect",
+      "detail": "component-explorer",
+      "ioc": [],
+      "repo": "microsoft/vscode",
+      "branch": "main"
+    },
+    {
+      "path": ".vscode/tasks.json",
+      "bytes": 15329,
+      "blob": "68e34604f06990311dea996d4e97031c860888ed",
+      "class": "inert",
+      "trigger": "",
+      "detail": "44 tasks, none on open",
+      "ioc": [],
+      "repo": "microsoft/vscode",
+      "branch": "main"
+    },
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "bytes": 667,
+      "blob": "02f72363aea3c80416fec42a26eef7eb7a9093ba",
+      "class": "inert",
+      "trigger": "",
+      "detail": "configuration only",
+      "ioc": [],
+      "repo": "vercel/next.js",
+      "branch": "canary"
+    },
+    {
+      "path": ".vscode/tasks.json",
+      "bytes": 658,
+      "blob": "0a640705472eb0d5c2e7e6e7f2f95930778c65d8",
+      "class": "inert",
+      "trigger": "",
+      "detail": "2 tasks, none on open",
+      "ioc": [],
+      "repo": "vercel/next.js",
+      "branch": "canary"
+    },
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "bytes": 526,
+      "blob": "6b8edf60573c1ae6c38b9d58945a3901b9999694",
+      "class": "inert",
+      "trigger": "",
+      "detail": "configuration only",
+      "ioc": [],
+      "repo": "withastro/astro",
+      "branch": "main"
+    },
+    {
+      "path": ".vscode/tasks.json",
+      "bytes": 220,
+      "blob": "d81861501054f2a730ce5c301df0522b16ec0b36",
+      "class": "inert",
+      "trigger": "",
+      "detail": "1 tasks, none on open",
+      "ioc": [],
+      "repo": "withastro/astro",
+      "branch": "main"
+    },
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "bytes": 726,
+      "blob": "43be6d946e7e9b3d36f68abb9dbe8c31c40ccf1a",
+      "class": "inert",
+      "trigger": "",
+      "detail": "configuration only",
+      "ioc": [],
+      "repo": "biomejs/biome",
+      "branch": "main"
+    },
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "bytes": 1556,
+      "blob": "2bce8ac789359ed1f0058633748ea172aba68cc9",
+      "class": "inert",
+      "trigger": "",
+      "detail": "configuration only",
+      "ioc": [],
+      "repo": "oxc-project/oxc",
+      "branch": "main"
+    },
+    {
+      "path": ".vscode/tasks.json",
+      "bytes": 1006,
+      "blob": "bfb01d34be50ef4836d5fc45631994859b3f0c6d",
+      "class": "inert",
+      "trigger": "",
+      "detail": "2 tasks, none on open",
+      "ioc": [],
+      "repo": "oxc-project/oxc",
+      "branch": "main"
+    },
+    {
+      "path": ".claude/settings.json",
+      "bytes": 453,
+      "blob": "10c3c918eae98e7b1e3460459509fcb9cca65554",
+      "class": "executes",
+      "trigger": "SessionStart",
+      "detail": ".claude/hooks/session-start.sh",
+      "ioc": [],
+      "repo": "astral-sh/ruff",
+      "branch": "main"
+    },
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "bytes": 1045,
+      "blob": "4e27dd84f0c4f785d717d6ff3d5000351e2b9290",
+      "class": "inert",
+      "trigger": "",
+      "detail": "configuration only",
+      "ioc": [],
+      "repo": "pnpm/pnpm",
+      "branch": "main"
+    },
+    {
+      "path": ".cursor/rules/cursor-cloud.mdc",
+      "bytes": 1893,
+      "blob": "6a389440ad7e93d8477ce80a9fe0acb0c21900d3",
+      "class": "context",
+      "trigger": "",
+      "detail": "AGENTS.md",
+      "ioc": [],
+      "repo": "storybookjs/storybook",
+      "branch": "next"
+    },
+    {
+      "path": ".cursor/rules/spy-mocking.mdc",
+      "bytes": 1521,
+      "blob": "c58539f40c8e6f5c7c32bf433ffbf04d4663ce46",
+      "class": "context",
+      "trigger": "alwaysApply",
+      "detail": "always in context, no command",
+      "ioc": [],
+      "repo": "storybookjs/storybook",
+      "branch": "next"
+    },
+    {
+      "path": ".cursorrules",
+      "bytes": 1763,
+      "blob": "5890c95709109dbfd592a4f9d92207100b97c720",
+      "class": "context",
+      "trigger": "",
+      "detail": "yarn test",
+      "ioc": [],
+      "repo": "storybookjs/storybook",
+      "branch": "next"
+    },
+    {
+      "path": ".claude/settings.json",
+      "bytes": 1533,
+      "blob": "8d88ec4eb8542be2eef167d087ad6f2089f40142",
+      "class": "inert",
+      "trigger": "",
+      "detail": "no command hooks",
+      "ioc": [],
+      "repo": "nrwl/nx",
+      "branch": "master"
+    },
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "bytes": 2171,
+      "blob": "c673492814a54e5cbfc4945263399c38d1aabc0b",
+      "class": "inert",
+      "trigger": "",
+      "detail": "configuration only",
+      "ioc": [],
+      "repo": "nrwl/nx",
+      "branch": "master"
+    },
+    {
+      "path": ".gemini/settings.json",
+      "bytes": 157,
+      "blob": "b64746341a242abec4899f22d7f0dbbcd11c6561",
+      "class": "inert",
+      "trigger": "",
+      "detail": "no command hooks",
+      "ioc": [],
+      "repo": "nrwl/nx",
+      "branch": "master"
+    },
+    {
+      "path": ".claude/settings.json",
+      "bytes": 195,
+      "blob": "2e612c9c62acfa472910dfc48a3a59eec7a5ca83",
+      "class": "executes",
+      "trigger": "SessionStart",
+      "detail": "$CLAUDE_PROJECT_DIR/.claude/hooks/claude-code-for-web-setup.sh",
+      "ioc": [],
+      "repo": "cline/cline",
+      "branch": "main"
+    },
+    {
+      "path": ".vscode/tasks.json",
+      "bytes": 6613,
+      "blob": "fa931c43db3d48a7479491a53d9f92bffebf91bc",
+      "class": "inert",
+      "trigger": "",
+      "detail": "17 tasks, none on open",
+      "ioc": [],
+      "repo": "cline/cline",
+      "branch": "main"
+    },
+    {
+      "path": ".claude/settings.json",
+      "bytes": 1427,
+      "blob": "9df1e7a5372e059e4816b0a8295fa5e6433fb099",
+      "class": "executes",
+      "trigger": "PreToolUse",
+      "detail": "cmd=$(node -p \"JSON.parse(require('fs').readFileSync(0,'utf8')).tool_input?.comm",
+      "ioc": [],
+      "repo": "tldraw/tldraw",
+      "branch": "main"
+    },
+    {
+      "path": ".claude/settings.json",
+      "bytes": 866,
+      "blob": "4376be582f6d631b57392c20a2822567343a3e46",
+      "class": "executes",
+      "trigger": "PostToolUse, SessionStart",
+      "detail": "\"$CLAUDE_PROJECT_DIR\"/.claude/scripts/install_pkgs.sh",
+      "ioc": [],
+      "repo": "supabase/supabase",
+      "branch": "master"
+    },
+    {
+      "path": ".mcp.json",
+      "bytes": 115,
+      "blob": "42694d08700644394cfa1631a6308c052fefcb88",
+      "class": "executes",
+      "trigger": "launch on connect",
+      "detail": "supabase",
+      "ioc": [],
+      "repo": "supabase/supabase",
+      "branch": "master"
+    },
+    {
+      "path": ".claude/settings.json",
+      "bytes": 67,
+      "blob": "b360c691c2af931a510e579356f64dc12f2b8596",
+      "class": "inert",
+      "trigger": "",
+      "detail": "no command hooks",
+      "ioc": [],
+      "repo": "calcom/cal.com",
+      "branch": "main"
+    },
+    {
+      "path": ".vscode/tasks.json",
+      "bytes": 1825,
+      "blob": "6ca5d40f3c4f558b1701c28efa89224a1e15af66",
+      "class": "inert",
+      "trigger": "",
+      "detail": "7 tasks, none on open",
+      "ioc": [],
+      "repo": "calcom/cal.com",
+      "branch": "main"
+    }
+  ]
+}
