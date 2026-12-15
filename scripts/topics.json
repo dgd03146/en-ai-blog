@@ -8,70 +8,179 @@
       "title": "A pre-commit gate that stops agent-made diffs from skipping tests",
       "description": "Claude Code hooks and Git hooks both run before a commit. Here is how to make the agent's own edits pass the same gate as a human's, and what each hook cannot see.",
       "category": "harness",
-      "tags": ["claude-code", "git-hooks", "ci", "agents"],
+      "tags": [
+        "claude-code",
+        "git-hooks",
+        "ci",
+        "agents"
+      ],
       "intent": "Reader has an agent committing code and wants a gate that fails loudly.",
-      "keywords": ["claude code hooks", "pre-commit", "agent gate"],
-      "sources": ["Anthropic Claude Code hooks reference", "git hooks documentation", "husky or lefthook docs"]
+      "keywords": [
+        "claude code hooks",
+        "pre-commit",
+        "agent gate"
+      ],
+      "sources": [
+        "Anthropic Claude Code hooks reference",
+        "git hooks documentation",
+        "husky or lefthook docs"
+      ]
     },
     {
       "slug": "agents-md-length-budget",
       "title": "How long should AGENTS.md be? A budget from context-window arithmetic",
       "description": "Instruction files compete with code, tool output and chat for the same context. The arithmetic of a token budget, with the numbers each agent actually reserves.",
       "category": "agents",
-      "tags": ["agents-md", "context", "tokens"],
+      "tags": [
+        "agents-md",
+        "context",
+        "tokens"
+      ],
       "intent": "Reader suspects their instruction file is too long and wants a number.",
-      "keywords": ["agents.md length", "context window budget"],
-      "sources": ["Anthropic context documentation", "OpenAI Codex docs", "tokenizer documentation"]
+      "keywords": [
+        "agents.md length",
+        "context window budget"
+      ],
+      "sources": [
+        "Anthropic context documentation",
+        "OpenAI Codex docs",
+        "tokenizer documentation"
+      ]
     },
     {
       "slug": "mcp-server-trust-checklist",
       "title": "A trust checklist for the MCP servers your agent can call",
       "description": "Every MCP server in a config is code the agent can run. Nine questions to ask before adding one, each tied to a field you can actually inspect.",
       "category": "security",
-      "tags": ["mcp", "security", "configuration"],
+      "tags": [
+        "mcp",
+        "security",
+        "configuration"
+      ],
       "intent": "Reader is adding MCP servers and wants a review procedure.",
-      "keywords": ["mcp server security", "mcp config review"],
-      "sources": ["MCP specification security section", "Claude Desktop config docs", "npm audit documentation"]
+      "keywords": [
+        "mcp server security",
+        "mcp config review"
+      ],
+      "sources": [
+        "MCP specification security section",
+        "Claude Desktop config docs",
+        "npm audit documentation"
+      ]
     },
     {
       "slug": "codex-config-toml-reviewed",
       "title": "Codex config.toml, line by line: the six settings that change behaviour",
       "description": "Most of Codex's config file is defaults you can ignore. Six keys decide how much it can do without asking, and what it does with your git history.",
       "category": "tooling",
-      "tags": ["codex", "configuration", "openai"],
+      "tags": [
+        "codex",
+        "configuration",
+        "openai"
+      ],
       "intent": "Reader installed Codex and wants to configure it deliberately.",
-      "keywords": ["codex config.toml", "openai codex settings"],
-      "sources": ["OpenAI Codex repository docs", "Codex config reference", "release notes"]
+      "keywords": [
+        "codex config.toml",
+        "openai codex settings"
+      ],
+      "sources": [
+        "OpenAI Codex repository docs",
+        "Codex config reference",
+        "release notes"
+      ]
     },
     {
       "slug": "agent-review-queue-metrics",
       "title": "What to measure when an agent writes half your pull requests",
       "description": "Four numbers that show whether agent-written code is helping: review time per line, revert rate, follow-up commits and escaped defects. How to get each from git.",
       "category": "notes",
-      "tags": ["metrics", "code-review", "agents"],
+      "tags": [
+        "metrics",
+        "code-review",
+        "agents"
+      ],
       "intent": "Reader's team ships agent PRs and wants evidence about quality.",
-      "keywords": ["agent pull request metrics", "review time"],
-      "sources": ["git log documentation", "GitHub API documentation", "DORA report"]
+      "keywords": [
+        "agent pull request metrics",
+        "review time"
+      ],
+      "sources": [
+        "git log documentation",
+        "GitHub API documentation",
+        "DORA report"
+      ]
     },
     {
       "slug": "claude-md-vs-agents-md",
       "title": "CLAUDE.md, AGENTS.md and the copies that drift",
       "description": "Projects end up with three instruction files that disagree. What each tool actually reads, and a layout that keeps a single source of truth.",
       "category": "agents",
-      "tags": ["claude-md", "agents-md", "tooling"],
+      "tags": [
+        "claude-md",
+        "agents-md",
+        "tooling"
+      ],
       "intent": "Reader maintains several instruction files and has seen them diverge.",
-      "keywords": ["claude.md vs agents.md", "instruction file layout"],
-      "sources": ["agents.md specification", "Anthropic memory documentation", "OpenAI Codex docs"]
+      "keywords": [
+        "claude.md vs agents.md",
+        "instruction file layout"
+      ],
+      "sources": [
+        "agents.md specification",
+        "Anthropic memory documentation",
+        "OpenAI Codex docs"
+      ]
     },
     {
       "slug": "npm-package-age-gate",
       "title": "A package-age rule that would have caught the last three npm incidents",
       "description": "Malicious releases are usually yanked within hours. A minimum release age in your install policy buys that window, and costs less than it sounds.",
       "category": "security",
-      "tags": ["npm", "supply-chain", "ci"],
+      "tags": [
+        "npm",
+        "supply-chain",
+        "ci"
+      ],
       "intent": "Reader wants a cheap supply-chain control for agent-driven installs.",
-      "keywords": ["npm minimum release age", "supply chain npm"],
-      "sources": ["npm config documentation", "pnpm settings", "incident write-ups"]
+      "keywords": [
+        "npm minimum release age",
+        "supply chain npm"
+      ],
+      "sources": [
+        "npm config documentation",
+        "pnpm settings",
+        "incident write-ups"
+      ]
+    },
+    {
+      "slug": "agent-config-runs-on-open",
+      "title": "The four files an AI agent runs before you type a prompt",
+      "description": "AI Hulud plants four config files in repositories you already trust. What each one does in Claude Code, Cursor, Gemini CLI and VS Code, and a scan you can run first.",
+      "category": "agents",
+      "tags": [
+        "security",
+        "agents",
+        "claude-code",
+        "cursor",
+        "supply-chain"
+      ],
+      "intent": "Reader is about to open a cloned or unfamiliar repository in a coding agent and wants to know which files can run code, and which tools ask first.",
+      "keywords": [
+        "ai hulud",
+        "claude settings.json hooks",
+        "cursor rules alwaysapply"
+      ],
+      "sources": [
+        "AIR Research Lab AI Hulud write-up",
+        "Claude Code hooks reference",
+        "Gemini CLI hooks and trusted folders",
+        "Cursor rules",
+        "VS Code tasks and Workspace Trust"
+      ],
+      "status": "published",
+      "published": "2026-12-15",
+      "signal": "viral-topic-finder preset overview, HN 105 points / 75 comments, 2026-12-14, \"AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading\"",
+      "post": "https://en-ai-blog.vercel.app/blog/agent-config-runs-on-open/"
     }
   ]
 }
